@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vision-C | مساعدك الذكي للمكفوفين</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ===== BOOT SCREEN ===== -->
+<div id="bootScreen" class="boot-screen">
+  <div class="boot-content">
+    <div class="boot-logo">
+      <div class="eye-ring">
+        <div class="eye-core"></div>
+        <div class="eye-pulse"></div>
+        <div class="eye-pulse delay1"></div>
+      </div>
+    </div>
+    <div class="boot-text">
+      <span class="boot-title">VISION-C</span>
+      <span class="boot-sub">جاري التهيئة...</span>
+    </div>
+    <div class="boot-bar"><div class="boot-fill"></div></div>
+  </div>
+</div>
+
+<!-- ===== MAIN APP ===== -->
+<div id="app" class="app hidden">
+
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <div class="header-logo">
+      <div class="logo-eye">
+        <div class="logo-pupil"></div>
+      </div>
+      <span class="logo-text">VISION<span class="logo-c">-C</span></span>
+    </div>
+    <div class="header-status">
+      <span class="status-dot" id="statusDot"></span>
+      <span id="statusLabel">جاهز</span>
+    </div>
+    <nav class="header-nav">
+      <button class="nav-btn active" data-screen="home">الرئيسية</button>
+      <button class="nav-btn" data-screen="camera">الكاميرا</button>
+      <button class="nav-btn" data-screen="assistant">المساعد</button>
+      <button class="nav-btn" data-screen="settings">الإعدادات</button>
+    </nav>
+  </header>
+
+  <!-- ===== SCREENS ===== -->
+
+  <!-- HOME SCREEN -->
+  <section id="screen-home" class="screen active">
+    <div class="home-hero">
+      <div class="hero-bg-grid"></div>
+      <div class="hero-content">
+        <div class="hero-eye-wrap">
+          <div class="hero-eye">
+            <div class="hero-iris">
+              <div class="hero-pupil"></div>
+            </div>
+            <div class="scan-line"></div>
+            <svg class="eye-circuit" viewBox="0 0 200 200">
+              <circle cx="100" cy="100" r="90" fill="none" stroke="var(--accent)" stroke-width="0.5" stroke-dasharray="4 8" opacity="0.4"/>
+              <circle cx="100" cy="100" r="70" fill="none" stroke="var(--accent2)" stroke-width="0.5" stroke-dasharray="2 6" opacity="0.3"/>
+              <line x1="10" y1="100" x2="190" y2="100" stroke="var(--accent)" stroke-width="0.5" opacity="0.2"/>
+              <line x1="100" y1="10" x2="100" y2="190" stroke="var(--accent)" stroke-width="0.5" opacity="0.2"/>
+            </svg>
+          </div>
+        </div>
+        <h1 class="hero-title">
+          <span class="title-line1">ابصر العالم</span>
+          <span class="title-line2">معنا</span>
+        </h1>
+        <p class="hero-desc">
+          Vision-C مساعدك الذكي للمكفوفين — يصف لك ما حولك، يوجهك في طريقك، ويسمعك ويرد عليك. كل ده أوفلاين وبدون انترنت.
+        </p>
+        <div class="hero-actions">
+          <button class="btn-primary" id="startBtn" onclick="switchScreen('camera')">
+            <span>ابدأ الآن</span>
+            <div class="btn-arrow">→</div>
+          </button>
+          <button class="btn-secondary" onclick="switchScreen('assistant')">
+            <span>تكلم مع المساعد</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FEATURES GRID -->
+    <div class="features-section">
+      <h2 class="section-title">المميزات</h2>
+      <div class="features-grid">
+        <div class="feature-card" data-delay="0">
+          <div class="feature-icon">📡</div>
+          <h3>أوفلاين كامل</h3>
+          <p>يشتغل بدون انترنت بعد التنزيل. كل البيانات على جهازك</p>
+        </div>
+        <div class="feature-card" data-delay="100">
+          <div class="feature-icon">🎤</div>
+          <h3>صوت ذكي</h3>
+          <p>اسمعك وارد عليك. اضغط زر رفع الصوت وتكلم</p>
+        </div>
+        <div class="feature-card" data-delay="200">
+          <div class="feature-icon">👁️</div>
+          <h3>رؤية YOLOv8</h3>
+          <p>يكتشف الأشياء والأشخاص من حولك بدقة عالية</p>
+        </div>
+        <div class="feature-card" data-delay="300">
+          <div class="feature-icon">🧭</div>
+          <h3>توجيه دقيق</h3>
+          <p>يخبرك بموقع كل شيء — يمين أو شمال أو في المنتصف</p>
+        </div>
+        <div class="feature-card" data-delay="400">
+          <div class="feature-icon">🕶️</div>
+          <h3>نظارة ذكية</h3>
+          <p>ركّب التليفون في نضارة وامشي بحرية</p>
+        </div>
+        <div class="feature-card" data-delay="500">
+          <div class="feature-icon">⚡</div>
+          <h3>سريع وخفيف</h3>
+          <p>مُحسَّن للأداء العالي على أي جهاز</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- HOW IT WORKS -->
+    <div class="how-section">
+      <h2 class="section-title">كيف يعمل؟</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">01</div>
+          <div class="step-content">
+            <h3>ركّب التليفون في النضارة</h3>
+            <p>حط موبايلك في الحامل الأمامي للنضارة</p>
+          </div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <div class="step-content">
+            <h3>شغّل Vision-C</h3>
+            <p>التطبيق يبدأ مباشرة في مراقبة محيطك</p>
+          </div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <div class="step-content">
+            <h3>اضغط زر رفع الصوت</h3>
+            <p>الذكاء الاصطناعي يقول "تفضل" وينتظر كلامك</p>
+          </div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step">
+          <div class="step-num">04</div>
+          <div class="step-content">
+            <h3>اسمع الرد</h3>
+            <p>Vision-C يصف لك المشهد ويرد على سؤالك بصوت واضح</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAMERA SCREEN -->
+  <section id="screen-camera" class="screen">
+    <div class="camera-wrap">
+      <div class="camera-header">
+        <h2>الكاميرا الذكية</h2>
+        <div class="cam-status">
+          <span class="rec-dot"></span>
+          <span id="camStatusText">جاهز للتشغيل</span>
+        </div>
+      </div>
+
+      <div class="camera-viewport">
+        <video id="videoFeed" autoplay playsinline muted></video>
+        <canvas id="detectionCanvas"></canvas>
+        <div class="cam-overlay">
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+          <div class="scan-beam" id="scanBeam"></div>
+        </div>
+        <div class="cam-idle" id="camIdle">
+          <div class="cam-idle-icon">📷</div>
+          <p>اضغط "تشغيل الكاميرا" للبدء</p>
+        </div>
+      </div>
+
+      <div class="detection-panel">
+        <div class="detect-title">الأشياء المكتشفة</div>
+        <div id="detectionList" class="detection-list">
+          <span class="detect-empty">لا توجد كاميرا نشطة</span>
+        </div>
+      </div>
+
+      <div class="scene-desc-box">
+        <div class="scene-label">وصف المشهد</div>
+        <div id="sceneDesc" class="scene-text">في انتظار الكاميرا...</div>
+      </div>
+
+      <div class="camera-controls">
+        <button class="cam-btn start" id="startCamBtn" onclick="startCamera()">
+          <span>▶ تشغيل الكاميرا</span>
+        </button>
+        <button class="cam-btn stop hidden" id="stopCamBtn" onclick="stopCamera()">
+          <span>■ إيقاف</span>
+        </button>
+        <button class="cam-btn describe" id="describeBtn" onclick="describeScene()" disabled>
+          <span>👁 صِف المشهد</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ASSISTANT SCREEN -->
+  <section id="screen-assistant" class="screen">
+    <div class="assistant-wrap">
+      <div class="assistant-header">
+        <div class="ai-avatar">
+          <div class="ai-eye-ring">
+            <div class="ai-eye-core" id="aiEyeCore"></div>
+          </div>
+        </div>
+        <div class="ai-info">
+          <h2>Vision-C AI</h2>
+          <span id="aiState" class="ai-state-label">في انتظارك</span>
+        </div>
+      </div>
+
+      <div class="chat-box" id="chatBox">
+        <div class="chat-msg bot">
+          <div class="msg-bubble">
+            أهلاً! أنا Vision-C، مساعدك الذكي. اضغط على زر الميكروفون أو اكتب سؤالك وأنا هرد عليك 🎤
+          </div>
+          <span class="msg-time">الآن</span>
+        </div>
+      </div>
+
+      <div class="voice-section">
+        <div class="voice-visualizer" id="voiceViz">
+          <div class="vbar" style="--h:30%"></div>
+          <div class="vbar" style="--h:60%"></div>
+          <div class="vbar" style="--h:45%"></div>
+          <div class="vbar" style="--h:80%"></div>
+          <div class="vbar" style="--h:40%"></div>
+          <div class="vbar" style="--h:70%"></div>
+          <div class="vbar" style="--h:35%"></div>
+          <div class="vbar" style="--h:55%"></div>
+          <div class="vbar" style="--h:90%"></div>
+          <div class="vbar" style="--h:50%"></div>
+          <div class="vbar" style="--h:65%"></div>
+          <div class="vbar" style="--h:40%"></div>
+        </div>
+
+        <button class="mic-btn" id="micBtn" onclick="toggleVoice()">
+          <div class="mic-icon">🎤</div>
+          <div class="mic-pulse"></div>
+        </button>
+        <p class="mic-hint" id="micHint">اضغط للتحدث (أو زر رفع الصوت)</p>
+      </div>
+
+      <div class="text-input-row">
+        <input type="text" id="textInput" placeholder="أو اكتب هنا..." class="text-input" />
+        <button class="send-btn" onclick="sendTextMessage()">إرسال ↑</button>
+      </div>
+
+      <div class="quick-commands">
+        <p class="quick-label">أوامر سريعة:</p>
+        <div class="quick-btns">
+          <button onclick="quickCommand('صف ما أمامي')">صِف ما أمامي</button>
+          <button onclick="quickCommand('الساعة كام')">الساعة كام؟</button>
+          <button onclick="quickCommand('فيه حد أمامي؟')">فيه حد أمامي؟</button>
+          <button onclick="quickCommand('كيف تساعدني')">كيف تساعدني؟</button>
+          <button onclick="quickCommand('وصف الطريق')">وصف الطريق</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SETTINGS SCREEN -->
+  <section id="screen-settings" class="screen">
+    <div class="settings-wrap">
+      <h2 class="settings-title">الإعدادات</h2>
+
+      <div class="settings-group">
+        <div class="settings-group-title">🎤 الصوت</div>
+        <div class="setting-item">
+          <label>سرعة الكلام</label>
+          <input type="range" min="0.5" max="2" step="0.1" value="1" id="speechRate" oninput="updateSpeechRate(this.value)"/>
+          <span id="speechRateVal">1x</span>
+        </div>
+        <div class="setting-item">
+          <label>درجة الصوت</label>
+          <input type="range" min="0.5" max="2" step="0.1" value="1" id="speechPitch" oninput="updateSpeechPitch(this.value)"/>
+          <span id="speechPitchVal">1x</span>
+        </div>
+        <div class="setting-item">
+          <label>مدة الصمت قبل الرد (ثواني)</label>
+          <input type="range" min="1" max="5" step="0.5" value="2" id="silenceTimeout" oninput="updateSilenceTimeout(this.value)"/>
+          <span id="silenceTimeoutVal">2 ث</span>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <div class="settings-group-title">👁 الرؤية</div>
+        <div class="setting-item">
+          <label>حد الثقة للكشف</label>
+          <input type="range" min="0.3" max="0.9" step="0.05" value="0.5" id="confidence" oninput="updateConfidence(this.value)"/>
+          <span id="confidenceVal">50%</span>
+        </div>
+        <div class="setting-item">
+          <label>تردد تحليل الإطارات</label>
+          <select id="frameRate" class="setting-select">
+            <option value="500">كل 0.5 ثانية (أسرع)</option>
+            <option value="1000" selected>كل ثانية (مُوصى به)</option>
+            <option value="2000">كل ثانيتين (موفر للبطارية)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <div class="settings-group-title">⚙️ عام</div>
+        <div class="setting-item toggle-item">
+          <label>وصف تلقائي للمشهد</label>
+          <div class="toggle" id="autoDescToggle" onclick="toggleAutoDesc()">
+            <div class="toggle-thumb"></div>
+          </div>
+        </div>
+        <div class="setting-item toggle-item">
+          <label>تنبيه عند اكتشاف شخص</label>
+          <div class="toggle active" id="personAlertToggle" onclick="togglePersonAlert()">
+            <div class="toggle-thumb"></div>
+          </div>
+        </div>
+        <div class="setting-item toggle-item">
+          <label>وضع النضارة (شاشة كاملة)</label>
+          <div class="toggle" id="glassesToggle" onclick="toggleGlassesMode()">
+            <div class="toggle-thumb"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <div class="settings-group-title">🔗 اتصال Python Backend</div>
+        <div class="setting-item">
+          <label>عنوان السيرفر (IP)</label>
+          <div class="server-input-row">
+            <input type="text" id="serverUrl" value="http://localhost:5000" class="text-input small"/>
+            <button class="test-btn" onclick="testServer()">اختبار</button>
+          </div>
+          <span id="serverTestResult" class="server-test-result"></span>
+        </div>
+      </div>
+
+      <button class="btn-primary save-btn" onclick="saveSettings()">
+        <span>💾 حفظ الإعدادات</span>
+      </button>
+    </div>
+  </section>
+
+</div>
+
+<!-- GLASSES MODE OVERLAY -->
+<div id="glassesMode" class="glasses-mode hidden">
+  <video id="glassesFeed" autoplay playsinline muted></video>
+  <canvas id="glassesCanvas"></canvas>
+  <div class="glasses-hud">
+    <div class="hud-top">
+      <span class="hud-logo">V-C</span>
+      <span id="hudTime" class="hud-time"></span>
+      <span id="hudStatus" class="hud-status">●</span>
+    </div>
+    <div class="glasses-scan-line"></div>
+    <div id="hudScene" class="hud-scene"></div>
+    <div class="hud-bottom">
+      <span class="hud-hint">▲ = تحدث</span>
+    </div>
+  </div>
+  <button class="exit-glasses" onclick="exitGlassesMode()">✕ خروج</button>
+</div>
+
+<!-- VOLUME KEY OVERLAY -->
+<div id="voiceOverlay" class="voice-overlay hidden">
+  <div class="voice-overlay-content">
+    <div class="overlay-eye">
+      <div class="overlay-pupil listening"></div>
+    </div>
+    <p id="overlayText">تفضل، أنا أسمعك...</p>
+    <div class="overlay-wave">
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+<script src="js/vision.js"></script>
+<script src="js/voice.js"></script>
+<script src="js/ai.js"></script>
+</body>
+</html>
